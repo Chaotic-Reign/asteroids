@@ -31,6 +31,10 @@ Screen height: {SCREEN_HEIGHT}
         screen.fill(000000)
         updatable.update(dt)
         for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collision(shot):
+                    asteroid.split()
+                    shot.kill()
             if asteroid.collision(player):
                 print("Game over!")
                 return
